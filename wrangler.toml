@@ -1,0 +1,6 @@
+# kd-saver — Cloudflare Pages configuration
+# Static site lives in /public, serverless functions in /functions.
+
+name = "kd-saver"
+compatibility_date = "2024-09-23"
+pages_build_output_dir = "public"

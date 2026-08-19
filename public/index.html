@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>kd-saver · 抖音 / 快手 视频图片音频下载器</title>
+  <meta name="description" content="免费下载抖音、快手的视频、图片与音频。粘贴链接即可，文件名自动生成为 kd_xxxxxxxx。" />
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+  <meta name="theme-color" content="#0b1020" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <div class="bg" aria-hidden="true">
+    <div class="blob b1"></div>
+    <div class="blob b2"></div>
+    <div class="blob b3"></div>
+  </div>
+
+  <main class="wrap">
+    <header class="top">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22">
+            <path d="M12 3l8 4v5c0 4.4-3.2 7.9-8 9-4.8-1.1-8-4.6-8-9V7l8-4z"
+              fill="none" stroke="url(#lg)" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="M10 9l5 3-5 3V9z" fill="url(#lg)"/>
+            <defs>
+              <linearGradient id="lg" x1="4" y1="4" x2="20" y2="20">
+                <stop offset="0" stop-color="#38e1c6"/>
+                <stop offset="1" stop-color="#ff5c8a"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="name">kd-saver</span>
+          <span class="tag">抖音 · 快手 无水印下载</span>
+        </div>
+      </div>
+      <a class="badge-free" href="#top" title="免费使用">FREE</a>
+    </header>
+
+    <section class="hero" id="top">
+      <h1 class="hero-title">
+        抖音 / 快手 <span class="grad">视频 · 图片 · 音频</span> 一键下载
+      </h1>
+      <p class="hero-sub">
+        粘贴作品链接，自动识别平台并解析。文件以
+        <code class="fname">kd_xxxxxxxx.mp4 / .mp3 / .jpg</code> 命名，随机生成、无需登录。
+      </p>
+
+      <div class="panel">
+        <div class="input-row">
+          <div class="field">
+            <span class="platform-badge" id="platformBadge" hidden></span>
+            <input
+              id="urlInput"
+              type="text"
+              inputmode="url"
+              placeholder="粘贴抖音 / 快手 分享链接…"
+              autocomplete="off"
+              spellcheck="false"
+            />
+            <button id="pasteBtn" class="icon-btn" title="粘贴" aria-label="粘贴">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8">
+                <rect x="9" y="9" width="11" height="12" rx="2"/>
+                <path d="M5 15V5a2 2 0 0 1 2-2h8"/>
+              </svg>
+            </button>
+          </div>
+          <button id="goBtn" class="go-btn" disabled>
+            <span class="go-label">解析</span>
+            <span class="spinner" hidden></span>
+          </button>
+        </div>
+        <div class="error" id="errorMsg" hidden></div>
+        <p class="hint" id="hintMsg">支持 douyin.com、iesdouyin.com、kuaishou.com、v.kuaishou.com 等分享链接</p>
+      </div>
+    </section>
+
+    <section class="result" id="resultSection" hidden>
+      <div class="result-card">
+        <div class="result-media" id="resultMedia"></div>
+        <div class="result-body">
+          <div class="result-head">
+            <span class="platform-badge sm" id="resPlatform"></span>
+            <span class="result-author" id="resAuthor"></span>
+          </div>
+          <h2 class="result-title" id="resTitle"></h2>
+          <div class="dl-grid" id="dlGrid"></div>
+          <div class="dl-images" id="dlImages" hidden>
+            <div class="dl-images-label" id="dlImagesLabel"></div>
+            <div class="thumb-grid" id="thumbGrid"></div>
+            <button class="dl-all" id="dlAllBtn">⬇ 下载全部图片</button>
+          </div>
+          <p class="tip" id="tipMsg"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="features">
+      <div class="feat">
+        <div class="feat-ico">⚡</div>
+        <h3>极速解析</h3>
+        <p>粘贴即解析，无排队、无广告。</p>
+      </div>
+      <div class="feat">
+        <div class="feat-ico">🎨</div>
+        <h3>多格式</h3>
+        <p>视频 MP4、音频 MP3、图片 JPG/PNG。</p>
+      </div>
+      <div class="feat">
+        <div class="feat-ico">🎲</div>
+        <h3>随机文件名</h3>
+        <p>统一命名 kd_xxxxxxxx，整洁易管理。</p>
+      </div>
+      <div class="feat">
+        <div class="feat-ico">🔒</div>
+        <h3>隐私优先</h3>
+        <p>不保存链接与内容，全程无需登录。</p>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <p>kd-saver 与抖音、快手无任何隶属关系。请尊重原作者版权，仅供个人学习与个人使用。</p>
+    </footer>
+  </main>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>

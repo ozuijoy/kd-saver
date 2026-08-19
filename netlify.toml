@@ -1,0 +1,15 @@
+# kd-saver — Netlify configuration
+# Static site lives in /public, serverless functions in /netlify/functions.
+
+[build]
+  publish = "public"
+  functions = "netlify/functions"
+  # No build step required (plain HTML/CSS/JS).
+
+[functions]
+  node_bundler = "esbuild"
+
+[functions."*"]
+  node_bundler = "esbuild"
+  # Give downloads a little more headroom on the free plan.
+  included_files = []

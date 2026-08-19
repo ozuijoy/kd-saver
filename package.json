@@ -1,0 +1,13 @@
+{
+  "name": "kd-saver",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Douyin / Kuaishou video, image & audio downloader (Netlify + Cloudflare Pages)",
+  "scripts": {
+    "dev": "netlify dev",
+    "start": "netlify dev",
+    "dev:cf": "wrangler pages dev public",
+    "test:core": "node test/resolve.test.mjs"
+  }
+}
